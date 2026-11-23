@@ -3,32 +3,41 @@ import { translations } from '../i18n/translations';
 
 const LanguageContext = createContext(null);
 
-const getInitialLang = () => {
-  if (typeof window === 'undefined') return 'es';
-  try {
-    const saved = localStorage.getItem('lang');
-    if (saved === 'en' || saved === 'es') return saved;
-  } catch (e) {
-    /* storage unavailable */
-  }
-  const browser = navigator.language?.slice(0, 2).toLowerCase();
-  // Spanish only for Spanish browsers; everyone else gets English.
-  return browser === 'es' ? 'es' : 'en';
-};
+// The URL decides the language: `/` is Spanish, `/en/` is English.
+export const langPath = (lang) => (lang === 'en' ? '/en/' : '/');
 
-export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(getInitialLang);
+const isEnPath = (pathname) => /^\/en(\/|$)/.test(pathname);
+
+const langFromLocation = () => (isEnPath(window.location.pathname) ? 'en' : 'es');
+
+export function LanguageProvider({ children, initialLang }) {
+  const [lang, setLangState] = useState(() =>
+    initialLang || (typeof window === 'undefined' ? 'es' : langFromLocation())
+  );
 
   useEffect(() => {
-    try {
-      localStorage.setItem('lang', lang);
-    } catch (e) {
-      /* storage unavailable */
-    }
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const toggle = () => setLang((l) => (l === 'es' ? 'en' : 'es'));
+  // Keep state in sync with browser back/forward after a toggle.
+  useEffect(() => {
+    const onPop = () => setLangState(langFromLocation());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const setLang = (next) => {
+    if (next === lang) return;
+    try {
+      localStorage.setItem('lang', next);
+    } catch (e) {
+      /* storage unavailable */
+    }
+    window.history.pushState(null, '', langPath(next) + window.location.hash);
+    setLangState(next);
+  };
+
+  const toggle = () => setLang(lang === 'es' ? 'en' : 'es');
   const value = { lang, setLang, toggle, t: translations[lang] };
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

@@ -6,6 +6,9 @@
     <link rel="icon" type="image/webp" href="/img/logo.webp" />
     <meta name="description" content="Ignacio Sánchez Yuste, desarrollador Full-Stack. Co-fundador de Hyperfocus y parte del equipo de la web oficial de La Velada del Año VI (+1M visitas). React, Next.js, .NET, React Native e IA." />
     <link rel="canonical" href="https://ignaciosanchezyuste.es/" />
+    <link rel="alternate" hreflang="es" href="https://ignaciosanchezyuste.es/" />
+    <link rel="alternate" hreflang="en" href="https://ignaciosanchezyuste.es/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://ignaciosanchezyuste.es/" />
     <meta name="author" content="Ignacio Sánchez Yuste" />
 
     <meta property="og:type" content="profile" />
@@ -42,6 +45,12 @@
     <meta name="theme-color" content="#0d0d0e" />
     <script>
       (function () {
+        try {
+          // Visitors who chose English before land on /en/ when they open the root URL.
+          if (location.pathname === '/' && localStorage.getItem('lang') === 'en') {
+            location.replace('/en/' + location.hash);
+          }
+        } catch (e) {}
         try {
           var t = localStorage.getItem('theme');
           if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';

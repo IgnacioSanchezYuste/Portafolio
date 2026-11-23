@@ -11,7 +11,9 @@ import Extras from './components/Extras';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { Toaster } from './components/ui/toaster';
-import { useLanguage } from './context/LanguageContext';
+import { langPath, useLanguage } from './context/LanguageContext';
+
+const SITE = 'https://ignaciosanchezyuste.es';
 
 function App() {
   const { lang } = useLanguage();
@@ -34,6 +36,17 @@ function App() {
       document.head.appendChild(meta);
     }
     meta.content = description;
+
+    // Keep canonical and social tags pointing at the URL of the current language.
+    const url = `${SITE}${langPath(lang)}`;
+    const set = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    set('link[rel="canonical"]', 'href', url);
+    set('meta[property="og:url"]', 'content', url);
+    set('meta[property="og:locale"]', 'content', lang === 'en' ? 'en_US' : 'es_ES');
+    set('meta[property="og:locale:alternate"]', 'content', lang === 'en' ? 'es_ES' : 'en_US');
   }, [lang]);
 
   return (
