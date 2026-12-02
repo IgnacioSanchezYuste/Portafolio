@@ -142,10 +142,10 @@ export const translations = {
       hint: 'Arrástralas y lánzalas',
       categories: [
         { title: 'Lenguajes', skills: ['TypeScript', 'JavaScript', 'Java', 'Kotlin', 'C#', 'Python', 'PHP', 'SQL', 'HTML', 'CSS'] },
-        { title: 'Frameworks', skills: ['React', 'React Native', 'Next.js', 'Vue', 'Jetpack Compose', '.NET', 'Tailwind CSS'] },
+        { title: 'Frameworks', skills: ['React', 'React Native', 'Next.js', 'Vue', 'Jetpack Compose', '.NET', 'ASP.NET Core', 'Tailwind CSS'] },
         { title: 'IA y automatización', skills: ['Agentes de IA', 'Integraciones LLM', 'n8n', 'Automatización de procesos', 'APIs REST'] },
         { title: 'Bases de datos', skills: ['MySQL', 'MariaDB', 'PostgreSQL'] },
-        { title: 'Herramientas', skills: ['Git', 'Android Studio', 'Visual Studio', 'VS Code', 'Expo', 'Linux'] },
+        { title: 'Herramientas', skills: ['Git', 'GitHub Actions', 'Android Studio', 'Visual Studio', 'VS Code', 'Expo', 'Linux'] },
       ],
     },
     projects: {
@@ -167,6 +167,28 @@ export const translations = {
           },
           description: 'Web oficial del evento de boxeo de Ibai Llanos, desarrollada junto a midudev y un equipo de desarrolladores. Open source, +1M de visitas y +4M de page views.',
           tags: ['Open Source', 'TypeScript', 'Alto tráfico'],
+        },
+        {
+          title: 'DeskPanel',
+          featured: true,
+          case: {
+            problem: "Un Stream Deck cuesta dinero y ocupa sitio en la mesa, cuando casi todos tenemos un móvil viejo en un cajón.",
+            decisions: "Agente en .NET 10 (ASP.NET Core + WebSockets) en la bandeja de Windows y una PWA en TypeScript sin instalar nada en el móvil. Emparejamiento por QR con token por dispositivo, sin comandos arbitrarios (el móvil solo envía el id del botón) y protección frente a DNS rebinding.",
+            result: "Un único .exe con 149 tests, CI/CD en GitHub Actions y demo pública: botones que cambian según la app activa, mezclador por app, touchpad, ventanas y métricas.",
+          },
+          description: 'Convierte el móvil en un Stream Deck para el PC: botones que se adaptan a la app que tienes delante, mezclador de audio, touchpad, ventanas y métricas del sistema. Escaneas un QR y listo.',
+          tags: ['.NET 10', 'TypeScript', 'WebSockets', 'PWA'],
+        },
+        {
+          title: 'CarDash',
+          featured: true,
+          case: {
+            problem: "Android Auto no está en todos los coches, y usar el móvil mientras conduces con Maps y música a la vez es incómodo y peligroso.",
+            decisions: "App nativa en Kotlin + Jetpack Compose con MVVM, Hilt y StateFlow; Google Maps real en pantalla dividida; un único NotificationListener que reparte navegación, mensajes y llamadas; OBD-II por Bluetooth y Spotify App Remote. Botones de 64 dp y todo a dos toques como máximo.",
+            result: "Se abre sola al conectar el Bluetooth del coche: música, mensajes por voz, llamadas, velocímetro con límite de la vía y datos del motor. 79 tests en la JVM y lint limpio.",
+          },
+          description: 'Panel de coche para Android que vive al lado de Google Maps: música, mensajes, llamadas y datos del coche, pensado para usarse a uno o dos toques.',
+          tags: ['Kotlin', 'Jetpack Compose', 'Hilt', 'OBD-II'],
         },
         {
           title: 'ChillPocket',
@@ -419,10 +441,10 @@ export const translations = {
       hint: 'Drag and throw them',
       categories: [
         { title: 'Languages', skills: ['TypeScript', 'JavaScript', 'Java', 'Kotlin', 'C#', 'Python', 'PHP', 'SQL', 'HTML', 'CSS'] },
-        { title: 'Frameworks', skills: ['React', 'React Native', 'Next.js', 'Vue', 'Jetpack Compose', '.NET', 'Tailwind CSS'] },
+        { title: 'Frameworks', skills: ['React', 'React Native', 'Next.js', 'Vue', 'Jetpack Compose', '.NET', 'ASP.NET Core', 'Tailwind CSS'] },
         { title: 'AI & Automation', skills: ['AI agents', 'LLM integrations', 'n8n', 'Process automation', 'REST APIs'] },
         { title: 'Databases', skills: ['MySQL', 'MariaDB', 'PostgreSQL'] },
-        { title: 'Tools', skills: ['Git', 'Android Studio', 'Visual Studio', 'VS Code', 'Expo', 'Linux'] },
+        { title: 'Tools', skills: ['Git', 'GitHub Actions', 'Android Studio', 'Visual Studio', 'VS Code', 'Expo', 'Linux'] },
       ],
     },
     projects: {
@@ -444,6 +466,28 @@ export const translations = {
           },
           description: "Official website of Ibai Llanos' boxing event, built with midudev and a team of developers. Open source, 1M+ visits and 4M+ page views.",
           tags: ['Open Source', 'TypeScript', 'High traffic'],
+        },
+        {
+          title: 'DeskPanel',
+          featured: true,
+          case: {
+            problem: "A Stream Deck costs money and takes up desk space, while most of us have an old phone sitting in a drawer.",
+            decisions: ".NET 10 agent (ASP.NET Core + WebSockets) in the Windows tray and a TypeScript PWA with nothing to install on the phone. QR pairing with per-device tokens, no arbitrary commands (the phone only sends a button id) and DNS-rebinding protection.",
+            result: "A single .exe with 149 tests, CI/CD on GitHub Actions and a public demo: buttons that follow the active app, per-app mixer, touchpad, windows and live metrics.",
+          },
+          description: 'Turns your phone into a Stream Deck for your PC: buttons that adapt to the app in front of you, audio mixer, touchpad, window switcher and system metrics. Scan a QR and you are set.',
+          tags: ['.NET 10', 'TypeScript', 'WebSockets', 'PWA'],
+        },
+        {
+          title: 'CarDash',
+          featured: true,
+          case: {
+            problem: "Not every car has Android Auto, and juggling Maps and music on your phone while driving is awkward and unsafe.",
+            decisions: "Native Kotlin + Jetpack Compose app with MVVM, Hilt and StateFlow; real Google Maps in split screen; a single NotificationListener routing navigation, messages and calls; OBD-II over Bluetooth and Spotify App Remote. 64 dp buttons and every action within two taps.",
+            result: "Opens by itself when the car's Bluetooth connects: music, voice messages, calls, a speedometer with the road's speed limit and engine data. 79 JVM tests and a clean lint.",
+          },
+          description: 'Android car dashboard that lives next to Google Maps: music, messages, calls and car data, designed to be used in one or two taps.',
+          tags: ['Kotlin', 'Jetpack Compose', 'Hilt', 'OBD-II'],
         },
         {
           title: 'ChillPocket',

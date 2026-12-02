@@ -15,6 +15,18 @@ const projectsMeta = {
     image: '/img/velada.webp',
     hue: '#d4a73a',
   },
+  DeskPanel: {
+    url: 'https://ignaciosanchezyuste.github.io/DeskPanel/?demo',
+    repo: 'https://github.com/IgnacioSanchezYuste/DeskPanel',
+    image: '/img/projects/deskpanel.webp',
+    fit: 'contain',
+    hue: '#5b5cf0',
+  },
+  CarDash: {
+    url: 'https://github.com/IgnacioSanchezYuste/CarDash',
+    hue: '#3ddc84',
+    label: 'Kotlin · Jetpack Compose',
+  },
   ChillPocket: {
     url: 'https://github.com/IgnacioSanchezYuste/ChillPocket',
     image: '/img/projects/chillpocket.webp',
@@ -51,7 +63,7 @@ const Cover = ({ title, hue, label }) => (
   </div>
 );
 
-const Thumb = ({ src, alt, hue, label }) => {
+const Thumb = ({ src, alt, hue, label, fit }) => {
   const [ok, setOk] = React.useState(Boolean(src));
   return ok ? (
     <img
@@ -59,7 +71,7 @@ const Thumb = ({ src, alt, hue, label }) => {
       alt={alt}
       loading="lazy"
       onError={() => setOk(false)}
-      className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      className={`h-full w-full ${fit === 'contain' ? 'bg-[#0f1020] object-contain' : 'object-cover object-left-top'} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
     />
   ) : (
     <Cover title={alt} hue={hue} label={label} />
@@ -123,7 +135,7 @@ const Featured = ({ project, meta, index, total, labels }) => (
         <PhoneSlot meta={meta} title={project.title} />
       ) : (
         <a href={meta.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-          <Thumb src={meta.image} alt={project.title} hue={meta.hue} label={meta.label} />
+          <Thumb src={meta.image} alt={project.title} hue={meta.hue} label={meta.label} fit={meta.fit} />
         </a>
       )}
     </div>

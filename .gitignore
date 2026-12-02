@@ -9,3 +9,5 @@ dist.zip
 .env
 .env.*
 !.env.example
+
+scripts/cv/*.html
