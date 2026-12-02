@@ -16,20 +16,10 @@ const data = {
     lang: 'es',
     title: 'Desarrollador Full-Stack',
     location: 'Toledo, España · Remoto / Madrid / UE',
-    h: { summary: 'Perfil', experience: 'Experiencia', projects: 'Proyectos', skills: 'Habilidades técnicas', education: 'Formación', other: 'Idiomas y logros' },
+    h: { summary: 'Perfil', experience: 'Experiencia', projects: 'Proyectos', skills: 'Habilidades técnicas', education: 'Formación', soft: 'Soft skills', hobbies: 'Aficiones', other: 'Idiomas y logros' },
     summary:
-      'Desarrollador Full-Stack con experiencia en .NET (C#), React, Next.js, TypeScript, React Native y Kotlin. Co-fundador de Hyperfocus, estudio de software a medida, agentes de IA y automatización, y desarrollador en M2M Aplicaciones, donde trabajo sobre un ERP en .NET y bases de datos SQL. Seleccionado entre más de 30.000 candidatos para desarrollar la web oficial de La Velada del Año VI junto a midudev (+1M de visitas en un mes). Entrego proyectos completos: código, tests, CI/CD y documentación.',
+      'Desarrollador Full-Stack con experiencia en .NET (C#), React, Next.js, TypeScript, React Native y Kotlin. Desarrollador en M2M Aplicaciones, donde trabajo sobre un ERP en .NET y bases de datos SQL, y parte del equipo que desarrolló la web oficial de La Velada del Año VI junto a midudev. Entrego proyectos completos: código, tests, CI/CD y documentación.',
     experience: [
-      {
-        role: 'Co-fundador y responsable técnico',
-        org: 'Hyperfocus',
-        meta: 'Remoto',
-        dates: 'Oct 2026 – Actualidad',
-        bullets: [
-          'Co-fundación de un estudio de software, agentes de IA y automatización para empresas.',
-          'Desarrollo de producto y liderazgo técnico: apps móviles, APIs REST, integraciones con LLM y automatización de procesos (n8n).',
-        ],
-      },
       {
         role: 'Desarrollador de aplicaciones junior',
         org: 'M2M Aplicaciones',
@@ -95,7 +85,10 @@ const data = {
     ],
     education: [
       { title: 'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)', org: 'IES Azarquiel, Toledo', dates: '2024 – 2026' },
+      { title: 'Bachillerato Tecnológico', org: 'IES Valdehierro, Madridejos (Toledo)', dates: '2022 – 2024' },
     ],
+    softSkills: ['Trabajo en equipo', 'Comunicación', 'Resolución de problemas', 'Autonomía', 'Adaptabilidad', 'Aprendizaje continuo'],
+    hobbies: ['Pádel', 'Deporte', 'Programación', 'Cine'],
     other: [
       ['Idiomas', 'Español nativo · Inglés B2 (Trinity ISE, 2025), preparando C1'],
       ['Logros', 'Concurso de Automatización UCLM 2023: ganador provincial y 2.º puesto de Castilla-La Mancha · Curso de Java y XML, OpenWebinars (2025)'],
@@ -105,20 +98,10 @@ const data = {
     lang: 'en',
     title: 'Full-Stack Developer',
     location: 'Toledo, Spain · Remote / Madrid / EU',
-    h: { summary: 'Summary', experience: 'Experience', projects: 'Projects', skills: 'Technical Skills', education: 'Education', other: 'Languages & Achievements' },
+    h: { summary: 'Summary', experience: 'Experience', projects: 'Projects', skills: 'Technical Skills', education: 'Education', soft: 'Soft skills', hobbies: 'Hobbies', other: 'Languages & Achievements' },
     summary:
-      'Full-Stack developer experienced in .NET (C#), React, Next.js, TypeScript, React Native and Kotlin. Co-founder of Hyperfocus, a studio building custom software, AI agents and automation, and developer at M2M Aplicaciones, where I work on a .NET ERP and SQL databases. Selected among 30,000+ candidates to build the official La Velada del Año VI website alongside midudev (1M+ visits in one month). I ship complete projects: code, tests, CI/CD and documentation.',
+      'Full-Stack developer experienced in .NET (C#), React, Next.js, TypeScript, React Native and Kotlin. Developer at M2M Aplicaciones, where I work on a .NET ERP and SQL databases, and part of the team that built the official La Velada del Año VI website alongside midudev. I ship complete projects: code, tests, CI/CD and documentation.',
     experience: [
-      {
-        role: 'Co-founder & Technical Lead',
-        org: 'Hyperfocus',
-        meta: 'Remote',
-        dates: 'Oct 2026 – Present',
-        bullets: [
-          'Co-founded a studio that designs and builds custom software, AI agents and automation systems for businesses.',
-          'Product development and technical leadership: mobile apps, REST APIs, LLM integrations and process automation (n8n).',
-        ],
-      },
       {
         role: 'Junior Application Developer',
         org: 'M2M Aplicaciones',
@@ -184,7 +167,10 @@ const data = {
     ],
     education: [
       { title: 'Higher National Diploma in Multi-platform Application Development (DAM)', org: 'IES Azarquiel, Toledo, Spain', dates: '2024 – 2026' },
+      { title: 'Baccalaureate, Science & Technology track', org: 'IES Valdehierro, Madridejos (Toledo), Spain', dates: '2022 – 2024' },
     ],
+    softSkills: ['Teamwork', 'Communication', 'Problem solving', 'Autonomy', 'Adaptability', 'Continuous learning'],
+    hobbies: ['Padel', 'Sports', 'Programming', 'Cinema'],
     other: [
       ['Languages', 'Spanish (native) · English B2 (Trinity ISE, 2025), preparing for C1'],
       ['Achievements', 'UCLM Automation Contest 2023: provincial winner and 2nd place in Castilla-La Mancha · Java and XML course, OpenWebinars (2025)'],
@@ -278,6 +264,8 @@ const render = (d) => `<!doctype html>
 <section>
   <h2>${d.h.other}</h2>
   ${d.other.map(([k, v]) => `<p class="kv"><b>${esc(k)}:</b> ${esc(v)}</p>`).join('\n  ')}
+  <p class="kv"><b>${d.h.soft}:</b> ${esc(d.softSkills.join(', '))}</p>
+  <p class="kv"><b>${d.h.hobbies}:</b> ${esc(d.hobbies.join(', '))}</p>
 </section>
 </body>
 </html>`;

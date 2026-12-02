@@ -6,23 +6,17 @@ const path = require('path');
 const { data, contact } = require('./data.cjs');
 
 const photo = `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'foto.jpg')).toString('base64')}`;
-// Bullets shown per job in the visual CV (stats strip already covers the La Velada numbers).
-const MAX_BULLETS = [2, 3, 2, 0];
+// Bullet indexes shown per job in the visual CV (M2M, La Velada, Kanzan).
+const BULLETS = [[0, 1, 2], [1], []];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const ui = {
   es: {
     status: 'Disponible · Remoto / Madrid / UE',
-    summary: 'Desarrollador Full-Stack con experiencia en .NET (C#), React, Next.js, TypeScript, React Native y Kotlin. Co-fundador de Hyperfocus y desarrollador en M2M Aplicaciones, donde trabajo sobre un ERP en .NET y bases de datos SQL. Entrego proyectos completos: código, tests, CI/CD y documentación.',
     contact: 'Contacto',
     stack: 'Habilidades',
     languages: 'Idiomas',
     awards: 'Logros',
-    stats: [
-      ['30.000+', 'candidatos superados en la selección de La Velada VI'],
-      ['1M+', 'visitas en un mes a la web de La Velada VI'],
-      ['228', 'tests automatizados en DeskPanel y CarDash'],
-    ],
     langs: [['Español', 'Nativo', 100], ['Inglés', 'B2 · Trinity ISE', 72]],
     awardsList: [
       ['Concurso de Automatización UCLM 2023', 'Ganador provincial · 2.º de Castilla-La Mancha'],
@@ -31,16 +25,10 @@ const ui = {
   },
   en: {
     status: 'Available · Remote / Madrid / EU',
-    summary: 'Full-Stack developer experienced in .NET (C#), React, Next.js, TypeScript, React Native and Kotlin. Co-founder of Hyperfocus (custom software, AI agents and automation) and developer at M2M Aplicaciones, where I work on a .NET ERP and SQL databases. I ship complete projects: code, tests, CI/CD and documentation.',
     contact: 'Contact',
     stack: 'Skills',
     languages: 'Languages',
     awards: 'Achievements',
-    stats: [
-      ['30,000+', 'candidates outperformed for La Velada VI'],
-      ['1M+', 'visits in one month to the La Velada VI site'],
-      ['228', 'automated tests across DeskPanel and CarDash'],
-    ],
     langs: [['Spanish', 'Native', 100], ['English', 'B2 · Trinity ISE', 72]],
     awardsList: [
       ['UCLM Automation Contest 2023', 'Provincial winner · 2nd in Castilla-La Mancha'],
@@ -111,6 +99,10 @@ const render = (d) => {
   .chip { font-family: 'Geist Mono', monospace; font-size: 6.6pt; padding: 1pt 4.5pt; border-radius: 3pt; background: #fff1ec; color: #c2410c; white-space: nowrap; }
 
   .edu { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .edu + .edu { margin-top: 4pt; }
+  .duo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10pt; }
+  .duo .tags { margin-top: 0; }
+  .duo .chip { font-size: 7pt; padding: 1.5pt 5pt; }
   .edu b { font-weight: 600; font-size: 8.8pt; }
   .edu div span { display: block; color: var(--muted); font-size: 8.2pt; }
 
@@ -142,9 +134,7 @@ const render = (d) => {
   <h1>Ignacio Sánchez Yuste</h1>
   <p class="role">${esc(d.title)}</p>
   <p class="status">${esc(u.status)}</p>
-  <p class="summary">${esc(u.summary)}</p>
-
-  <div class="stats">${u.stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <p class="summary">${esc(d.summary)}</p>
 
   <h2>${d.h.experience}</h2>
   <div class="tl">
@@ -153,7 +143,7 @@ const render = (d) => {
         (j, i) => `<div class="job${/Actualidad|Present/.test(j.dates) ? ' now' : ''}">
       <div class="jhead"><p class="jt">${esc(j.role)}</p><p class="jd">${esc(j.dates)}</p></div>
       <p class="jo">${esc(j.org)}${j.meta ? ` <span>· ${esc(j.meta)}</span>` : ''}</p>
-      ${MAX_BULLETS[i] ? `<ul>${j.bullets.slice(0, MAX_BULLETS[i]).map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${BULLETS[i]?.length ? `<ul>${BULLETS[i].map((k) => `<li>${esc(j.bullets[k])}</li>`).join('')}</ul>` : ''}
     </div>`
       )
       .join('\n    ')}
@@ -174,6 +164,11 @@ const render = (d) => {
 
   <h2>${d.h.education}</h2>
   ${d.education.map((e) => `<div class="edu"><div><b>${esc(e.title)}</b><span>${esc(e.org)}</span></div><p class="jd">${esc(e.dates)}</p></div>`).join('')}
+
+  <div class="duo">
+    <div><h2>${d.h.soft}</h2><div class="tags">${chips(d.softSkills)}</div></div>
+    <div><h2>${d.h.hobbies}</h2><div class="tags">${chips(d.hobbies)}</div></div>
+  </div>
 </main>
 
 <aside>
